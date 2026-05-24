@@ -1,6 +1,6 @@
 <div align="center">
-  <img alt="rust logo" src="https://github.com/user-attachments/assets/79881f0c-dbed-4e76-b347-40da3e3ecd97" />
-  <h1>loaders</h1>
+
+<img  height="300" alt="loaders thumbnail" src="https://github.com/user-attachments/assets/4ac08707-6144-4037-b339-ef1d97dd5f3c" />
 
   <a href="https://muhammad-fiaz.github.io/loaders/"><img src="https://img.shields.io/badge/docs-muhammad--fiaz.github.io-blue" alt="Documentation"></a>
   <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-Edition%202024-orange.svg?logo=rust" alt="Rust Edition"></a>
