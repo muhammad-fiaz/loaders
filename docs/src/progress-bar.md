@@ -41,6 +41,18 @@ pb.set_postfix("fast path");
 pb.set_length_unknown();
 ```
 
+## Width Control
+
+Use `{bar:N}` for a fixed bar width and `{wide_bar}` for terminal-adaptive width.
+`{wide_bar}` recalculates on each draw and fills the remaining width in the full
+rendered template.
+
+```rust
+let fixed = loaders::ProgressBar::with_template(100, "[{bar:20}] {percent}%")?;
+let adaptive = loaders::ProgressBar::with_template(100, "[{wide_bar}] {percent}%")?;
+# Ok::<(), loaders::bar::template::TemplateError>(())
+```
+
 ## Reading Progress State
 
 `position`, `length`, `remaining`, `fraction`, and `percent` make progress state visible
@@ -60,6 +72,9 @@ assert_eq!(pb.percent(), 40.0);
 `draw_delta` skips redraws until enough position changes have accumulated. It is useful
 for hot loops. `draw_rate` limits redraws per second and is useful when progress changes
 very frequently. Set `draw_rate(0)` for unlimited redraws.
+
+Interactive terminals redraw in place on the same line. Non-interactive outputs (pipes,
+files, CI logs, custom non-TTY writers) fall back to newline snapshots.
 
 ## Steady Tick
 

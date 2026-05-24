@@ -31,17 +31,20 @@ line color, and custom keys.
 | `{total_bytes}` | none | Length as bytes | `50.00 MB` |
 | `{bytes_per_sec}` | none | Byte throughput | `1.23 MB/s` |
 | `{spinner}` | none | Current spinner frame | `-` |
-| `{msg}` | none | Message | `downloading` |
-| `{prefix}` | none | Prefix | `task` |
-| `{postfix}` | none | Postfix | `ok` |
-| `{status}` | none | `running`, `spinning`, `finished`, or `abandoned` | `running` |
-| `{wide_msg}` | none | Padded or truncated message | terminal-width text |
+| `{msg}` | `:20`, `:>20`, `:^20` | Message with optional padding/truncation | `downloading` |
+| `{prefix}` | `:10`, `:>10`, `:^10` | Prefix with optional padding/truncation | `task` |
+| `{postfix}` | `:10`, `:>10`, `:^10` | Postfix with optional padding/truncation | `ok` |
+| `{status}` | `:10`, `:>10`, `:^10` | `running`, `spinning`, `finished`, or `abandoned` | `running` |
+| `{wide_msg}` | none, `:20`, `:>20`, `:^20` | Terminal-width or explicit-width message field | terminal-width text |
 
 ## Bar Format
 
 `{bar:N}` sets the width. `{bar:N.fill/empty}` sets fill and empty characters. Color words
 inside a template are accepted for compatibility with terminal-style templates; whole-line
 color is configured with `ColorSpec`.
+
+`{wide_bar}` uses the active draw target width. Width detection uses terminal APIs and falls
+back to `COLUMNS`/`LINES` or safe defaults when a TTY is not available.
 
 ```rust
 let style = loaders::ProgressStyle::with_template(
@@ -63,6 +66,16 @@ let style = ProgressStyle::default_bar()
 
 Use `try_progress_chars` when parsing user configuration and invalid inputs should return
 an error.
+
+## Text Padding and Truncation
+
+String variables support width specs for alignment and fixed width:
+
+- `:20` left-aligned width 20
+- `:>20` right-aligned width 20
+- `:^20` centered width 20
+
+When the content is longer than the width it is truncated to fit.
 
 ## Colors
 

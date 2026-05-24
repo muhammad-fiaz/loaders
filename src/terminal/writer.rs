@@ -1,6 +1,6 @@
 //! Thread-safe draw targets for terminal rendering.
 
-use crate::terminal::detect::{is_tty, terminal_width};
+use crate::terminal::detect::{supports_interactive_output, terminal_width_for_fd};
 use std::fmt;
 use std::io::{self, Write};
 use std::sync::{Arc, Mutex};
@@ -90,14 +90,18 @@ impl DrawTarget {
 
     pub(crate) fn is_tty(&self) -> bool {
         match self {
-            Self::Stdout => is_tty(1),
-            Self::Stderr => is_tty(2),
+            Self::Stdout => supports_interactive_output(1),
+            Self::Stderr => supports_interactive_output(2),
             Self::Hidden | Self::CustomWriter(_) => false,
         }
     }
 
     pub(crate) fn width(&self) -> usize {
-        terminal_width()
+        match self {
+            Self::Stdout => terminal_width_for_fd(1),
+            Self::Stderr => terminal_width_for_fd(2),
+            Self::Hidden | Self::CustomWriter(_) => terminal_width_for_fd(1),
+        }
     }
 
     pub(crate) fn write_str(&self, s: &str) {

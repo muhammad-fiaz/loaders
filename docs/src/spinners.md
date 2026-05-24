@@ -67,6 +67,11 @@ spinner.success("ready");
 
 Use `failure`, `warning`, and `info` for the other common terminal outcomes.
 
+## Custom Message and Padding
+
+Spinners use the same template engine as progress bars, so message fields can be padded
+or truncated with width specs such as `{msg:>20}` and `{prefix:^10}`.
+
 ## Tick Intervals
 
 Fast terminal spinners usually feel good at 60-120ms. Longer operations with expensive
