@@ -17,7 +17,7 @@
   <a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-%F0%9F%92%96-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
   <a href="https://hits.sh/muhammad-fiaz/loaders/"><img src="https://hits.sh/muhammad-fiaz/loaders.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
 
-  <p><em>A fully-featured, customisable progress bar and loading indicator library for Rust CLI and terminal applications.</em></p>
+  <p><em>A customisable progressbar and loading library for Rust.</em></p>
 
   <b>
     <a href="https://muhammad-fiaz.github.io/loaders/">Documentation</a> |
