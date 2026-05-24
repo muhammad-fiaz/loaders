@@ -1,6 +1,6 @@
 # Summary
 
-- [Home](index.md)
+- [Loaders](index.md)
 - [Getting Started](getting-started.md)
 - [API Reference](api-reference.md)
 - [Progress Bars](progress-bar.md)

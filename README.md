@@ -32,12 +32,7 @@ provides progress bars, spinners, multi-progress rendering, iterator adapters, t
 capability detection, themes, templates, ANSI styling, and test-friendly draw targets using
 only the Rust standard library.
 
-> [!NOTE]
-> This project is young and intentionally versioned as `0.0.0`, but the API is designed
-> with production CLI ergonomics in mind: small defaults for quick scripts, and detailed
-> control when terminal output matters.
-
-**If you love `loaders`, make sure to give it a star.**
+**If you love `loaders`, make sure to give it a star ⭐.**
 
 ---
 
