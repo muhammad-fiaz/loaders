@@ -115,9 +115,10 @@ only the Rust standard library.
 
 | Platform | Architectures | Status |
 |----------|---------------|--------|
-| **Windows** | x86_64, aarch64, x86 | Supported with conservative terminal detection. |
+| **Windows** | x86_64, aarch64, x86 | Interactive same-line redraw, Win32 terminal size detection, newline fallback for non-TTY. |
 | **Linux** | x86_64, aarch64, riscv64 | Full terminal width and TTY detection support. |
 | **macOS** | x86_64, aarch64 (Apple Silicon) | Full terminal width and TTY detection support. |
+| **Other Unix** | target-dependent | Uses the same `isatty` + `ioctl` detection path where available. |
 
 </details>
 
@@ -314,7 +315,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 | Variable | Format Spec | Description | Example Output |
 | :--- | :--- | :--- | :--- |
 | `{bar}` | `:40`, `:40.#/-` | Progress bar segment. | `########>-------` |
-| `{wide_bar}` | none | Progress bar sized for available terminal width. | `############>...` |
+| `{wide_bar}` | none | Progress bar sized to remaining template width. | `############>...` |
 | `{pos}` | none | Current position. | `42` |
 | `{count}` | none | Compact current position. | `1.2k` |
 | `{human_pos}` | none | Compact current position alias. | `1.2k` |
@@ -337,11 +338,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 | `{total_bytes}` | none | Total length as bytes. | `50.00 MB` |
 | `{bytes_per_sec}` | none | Byte throughput. | `1.23 MB/s` |
 | `{spinner}` | none | Current spinner frame. | `⠋` |
-| `{msg}` | none | Message text. | `downloading` |
-| `{prefix}` | none | Prefix text. | `task` |
-| `{postfix}` | none | Postfix text. | `ok` |
-| `{status}` | none | Running, spinning, finished, or abandoned state. | `running` |
-| `{wide_msg}` | none | Message padded or truncated to terminal width. | terminal-width text |
+| `{msg}` | `:20`, `:>20`, `:^20` | Message text with optional padding/truncation. | `downloading` |
+| `{prefix}` | `:10`, `:>10`, `:^10` | Prefix text with optional padding/truncation. | `task` |
+| `{postfix}` | `:10`, `:>10`, `:^10` | Postfix text with optional padding/truncation. | `ok` |
+| `{status}` | `:10`, `:>10`, `:^10` | Running, spinning, finished, or abandoned state. | `running` |
+| `{wide_msg}` | none, `:20`, `:>20`, `:^20` | Message padded or truncated to terminal or explicit width. | terminal-width text |
+
+Text width specs use `<` (left), `>` (right), and `^` (center) alignment with fixed width.
 
 ---
 

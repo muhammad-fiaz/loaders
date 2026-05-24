@@ -50,6 +50,9 @@
 | `Color` | `enum Color` | ANSI color value. | [Styling](styling.md) |
 | `ColorSpec` | `struct ColorSpec` | ANSI text attributes. | [Styling](styling.md) |
 | `DrawTarget` | `enum DrawTarget` | Stdout, stderr, hidden, or writer. | [Advanced](advanced.md) |
+| `terminal::detect::terminal_width_for_fd` | `fn terminal_width_for_fd(fd: i32) -> usize` | Detects width for stdout/stderr with fallback. | [Advanced](advanced.md) |
+| `terminal::detect::terminal_height_for_fd` | `fn terminal_height_for_fd(fd: i32) -> usize` | Detects height for stdout/stderr with fallback. | [Advanced](advanced.md) |
+| `terminal::detect::supports_interactive_output` | `fn supports_interactive_output(fd: i32) -> bool` | Checks interactive cursor-update support for a stream. | [Advanced](advanced.md) |
 | `ProgressIterator` | `trait ProgressIterator` | Adds `.progress()` methods. | [Examples](examples.md) |
 | `format_bytes` | `fn format_bytes(u64) -> String` | Human byte count. | [Styling](styling.md) |
 | `format_duration` | `fn format_duration(Duration) -> String` | Human duration. | [Styling](styling.md) |

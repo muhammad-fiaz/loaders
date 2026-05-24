@@ -8,6 +8,7 @@ use crate::utils::format::{format_bytes, format_bytes_rate, format_count, format
 use std::collections::HashMap;
 use std::error::Error;
 use std::fmt;
+use std::num::NonZeroUsize;
 use std::sync::Arc;
 
 /// Boxed custom template callback used by direct template rendering.
@@ -179,10 +180,52 @@ fn render_parts(
     term_width: usize,
     custom_key: &dyn Fn(&str, &BarState) -> Option<String>,
 ) -> String {
+    let dynamic_wide_bar_count = parsed
+        .parts
+        .iter()
+        .filter(|part| matches!(part, TemplatePart::Variable(var) if is_dynamic_wide_bar(var)))
+        .count();
+    let dynamic_wide_widths =
+        if let Some(dynamic_wide_bar_count) = NonZeroUsize::new(dynamic_wide_bar_count) {
+            let dynamic_wide_bar_count = dynamic_wide_bar_count.get();
+            let mut static_width = 0usize;
+            for part in &parsed.parts {
+                match part {
+                    TemplatePart::Literal(text) => static_width += text.chars().count(),
+                    TemplatePart::Variable(var) if is_dynamic_wide_bar(var) => {}
+                    TemplatePart::Variable(var) => {
+                        static_width += render_var(var, state, term_width, custom_key)
+                            .chars()
+                            .count()
+                    }
+                }
+            }
+            let available = term_width.saturating_sub(static_width);
+            let mut widths = vec![available / dynamic_wide_bar_count; dynamic_wide_bar_count];
+            for width in widths.iter_mut().take(available % dynamic_wide_bar_count) {
+                *width += 1;
+            }
+            for width in &mut widths {
+                *width = (*width).max(1);
+            }
+            widths
+        } else {
+            Vec::new()
+        };
+
     let mut out = String::new();
+    let mut dynamic_wide_index = 0usize;
     for part in &parsed.parts {
         match part {
             TemplatePart::Literal(text) => out.push_str(text),
+            TemplatePart::Variable(var) if is_dynamic_wide_bar(var) => {
+                let width = dynamic_wide_widths
+                    .get(dynamic_wide_index)
+                    .copied()
+                    .unwrap_or(1);
+                out.push_str(&render_bar(None, state, width));
+                dynamic_wide_index += 1;
+            }
             TemplatePart::Variable(var) => {
                 out.push_str(&render_var(var, state, term_width, custom_key));
             }
@@ -202,7 +245,7 @@ fn render_var(
     custom_key: &dyn Fn(&str, &BarState) -> Option<String>,
 ) -> String {
     if let Some(value) = custom_key(&var.name, state) {
-        return value;
+        return render_text_with_spec(&value, var.format_spec.as_deref());
     }
 
     match var.name.as_str() {
@@ -245,11 +288,11 @@ fn render_var(
             .style
             .get_tick_frame(state.spinner_frame_index)
             .to_string(),
-        "msg" => state.message.clone(),
-        "prefix" => state.prefix.clone(),
-        "postfix" => state.postfix.clone(),
-        "status" => render_status(state),
-        "wide_msg" => render_wide_msg(&state.message, term_width),
+        "msg" => render_text_with_spec(&state.message, var.format_spec.as_deref()),
+        "prefix" => render_text_with_spec(&state.prefix, var.format_spec.as_deref()),
+        "postfix" => render_text_with_spec(&state.postfix, var.format_spec.as_deref()),
+        "status" => render_text_with_spec(&render_status(state), var.format_spec.as_deref()),
+        "wide_msg" => render_wide_msg(&state.message, term_width, var.format_spec.as_deref()),
         _ => String::new(),
     }
 }
@@ -287,6 +330,70 @@ fn render_number(value: f64, spec: Option<&str>, default_decimals: usize) -> Str
 fn parse_decimal_spec(spec: Option<&str>) -> Option<usize> {
     spec.and_then(|s| s.strip_prefix('.'))
         .and_then(|s| s.parse::<usize>().ok())
+}
+
+#[derive(Clone, Copy)]
+enum TextAlign {
+    Left,
+    Right,
+    Center,
+}
+
+fn parse_text_width_spec(spec: Option<&str>) -> Option<(TextAlign, usize)> {
+    let spec = spec?;
+    let (align, width) = if let Some(rest) = spec.strip_prefix('<') {
+        (TextAlign::Left, rest)
+    } else if let Some(rest) = spec.strip_prefix('>') {
+        (TextAlign::Right, rest)
+    } else if let Some(rest) = spec.strip_prefix('^') {
+        (TextAlign::Center, rest)
+    } else {
+        (TextAlign::Left, spec)
+    };
+    width.parse::<usize>().ok().map(|w| (align, w))
+}
+
+fn render_text_with_spec(value: &str, spec: Option<&str>) -> String {
+    if let Some((align, width)) = parse_text_width_spec(spec) {
+        fit_text(value, width, align)
+    } else {
+        value.to_string()
+    }
+}
+
+fn fit_text(value: &str, width: usize, align: TextAlign) -> String {
+    if width == 0 {
+        return String::new();
+    }
+
+    let count = value.chars().count();
+    if count > width {
+        return match align {
+            TextAlign::Right => value
+                .chars()
+                .rev()
+                .take(width)
+                .collect::<Vec<_>>()
+                .into_iter()
+                .rev()
+                .collect(),
+            TextAlign::Left | TextAlign::Center => value.chars().take(width).collect(),
+        };
+    }
+    if count == width {
+        return value.to_string();
+    }
+
+    let padding = width - count;
+    match align {
+        TextAlign::Left => format!("{value}{}", " ".repeat(padding)),
+        TextAlign::Right => format!("{}{}", " ".repeat(padding), value),
+        TextAlign::Center => {
+            let left = padding / 2;
+            let right = padding - left;
+            format!("{}{}{}", " ".repeat(left), value, " ".repeat(right))
+        }
+    }
 }
 
 fn render_bar(spec: Option<&str>, state: &BarState, default_width: usize) -> String {
@@ -344,14 +451,15 @@ fn render_custom_bar(width: usize, fraction: f64, fill: char, empty: char) -> St
     )
 }
 
-fn render_wide_msg(msg: &str, term_width: usize) -> String {
-    let width = term_width.max(1);
-    let count = msg.chars().count();
-    if count > width {
-        msg.chars().take(width).collect()
-    } else {
-        format!("{msg:<width$}")
+fn render_wide_msg(msg: &str, term_width: usize, spec: Option<&str>) -> String {
+    if let Some((align, width)) = parse_text_width_spec(spec) {
+        return fit_text(msg, width.max(1), align);
     }
+    fit_text(msg, term_width.max(1), TextAlign::Left)
+}
+
+fn is_dynamic_wide_bar(var: &TemplateVar) -> bool {
+    var.name == "wide_bar" && var.format_spec.is_none()
 }
 
 #[cfg(test)]
@@ -490,6 +598,30 @@ mod tests {
     }
 
     #[test]
+    fn test_render_wide_bar_uses_terminal_width() -> Result<(), TemplateError> {
+        let parsed = parse_template("{wide_bar}")?;
+        let rendered = render_template(&parsed, &state_with_len(5, Some(10)), 52, &HashMap::new());
+        assert_eq!(rendered.chars().count(), 52);
+        Ok(())
+    }
+
+    #[test]
+    fn test_render_wide_bar_fills_remaining_width() -> Result<(), TemplateError> {
+        let parsed = parse_template("pre {wide_bar} post")?;
+        let rendered = render_template(&parsed, &state_with_len(5, Some(10)), 24, &HashMap::new());
+        assert_eq!(rendered.chars().count(), 24);
+        Ok(())
+    }
+
+    #[test]
+    fn test_render_wide_bar_respects_explicit_width() -> Result<(), TemplateError> {
+        let parsed = parse_template("{wide_bar:12.#/-}")?;
+        let rendered = render_template(&parsed, &state_with_len(5, Some(10)), 120, &HashMap::new());
+        assert_eq!(rendered, "######------");
+        Ok(())
+    }
+
+    #[test]
     fn test_render_spinner() -> Result<(), TemplateError> {
         let parsed = parse_template("{spinner}")?;
         let state = BarState::new(None, ProgressStyle::default_spinner());
@@ -521,6 +653,42 @@ mod tests {
         let parsed = parse_template("{rate}")?;
         let state = state_with_len(0, Some(1));
         assert!(render_template(&parsed, &state, 80, &HashMap::new()).ends_with("items/s"));
+        Ok(())
+    }
+
+    #[test]
+    fn test_render_message_padding_right_align() -> Result<(), TemplateError> {
+        let parsed = parse_template("{msg:>8}")?;
+        let mut state = state_with_len(0, Some(1));
+        state.message = "ok".into();
+        assert_eq!(
+            render_template(&parsed, &state, 80, &HashMap::new()),
+            "      ok"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn test_render_message_truncation() -> Result<(), TemplateError> {
+        let parsed = parse_template("{msg:4}")?;
+        let mut state = state_with_len(0, Some(1));
+        state.message = "loading".into();
+        assert_eq!(
+            render_template(&parsed, &state, 80, &HashMap::new()),
+            "load"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn test_render_custom_key_with_padding() -> Result<(), TemplateError> {
+        let parsed = parse_template("{phase:^7}")?;
+        let mut keys: HashMap<String, BoxedTemplateKey> = HashMap::new();
+        keys.insert("phase".into(), Box::new(|_| "step".to_string()));
+        assert_eq!(
+            render_template(&parsed, &state_with_len(0, Some(1)), 80, &keys),
+            " step  "
+        );
         Ok(())
     }
 

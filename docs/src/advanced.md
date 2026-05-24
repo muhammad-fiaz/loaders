@@ -17,6 +17,18 @@ Terminal detection checks common CI variables and stream capabilities. Non-TTY t
 newline snapshots instead of cursor movement. The `NO_COLOR` environment variable disables
 ANSI color output everywhere the crate emits color.
 
+On Windows consoles, interactive targets enable virtual terminal mode so progress bars and
+spinners update on the same line when the terminal supports ANSI cursor controls.
+
+## Platform Coverage
+
+`loaders` is dependency-free and uses std + platform APIs for terminal detection:
+
+- Windows consoles use Win32 handles, console mode checks, and console width/height queries.
+- Unix-family terminals (Linux, macOS, BSD, and similar) use `isatty` and `ioctl`.
+
+The crate supports both 32-bit and 64-bit targets as long as Rust supports the target.
+
 ## Hidden Bars in Tests
 
 ```rust
