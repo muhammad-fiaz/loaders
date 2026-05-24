@@ -1,0 +1,11 @@
+[book]
+title = "loaders"
+authors = ["Muhammad Fiaz"]
+description = "Progress bars, spinners, and loading indicators for Rust CLI applications"
+language = "en"
+multilingual = false
+src = "src"
+
+[output.html]
+git-repository-url = "https://github.com/muhammad-fiaz/loaders"
+site-url = "/loaders/"

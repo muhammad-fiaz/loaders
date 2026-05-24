@@ -1,0 +1,22 @@
+name: Help Wanted
+description: Ask for help using loaders in your project.
+title: "[Help]: "
+labels: ["question"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What are you trying to build?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Current code
+      render: rust
+  - type: textarea
+    id: output
+    attributes:
+      label: Current output
+      render: text

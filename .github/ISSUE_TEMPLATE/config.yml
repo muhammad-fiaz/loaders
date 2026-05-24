@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://muhammad-fiaz.github.io/loaders/
+    about: Read guides and API notes before opening an issue.
+  - name: Security Report
+    url: mailto:contact@muhammadfiaz.com
+    about: Please report security-sensitive issues privately.

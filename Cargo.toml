@@ -1,0 +1,64 @@
+[package]
+name = "loaders"
+version = "0.0.0"
+edition = "2024"
+authors = ["Muhammad Fiaz <contact@muhammadfiaz.com>"]
+description = "A fully-featured, customisable progress bar and loading indicator library for Rust CLI and terminal applications"
+license = "MIT"
+repository = "https://github.com/muhammad-fiaz/loaders"
+homepage = "https://muhammad-fiaz.github.io/loaders"
+documentation = "https://docs.rs/loaders"
+keywords = ["progress", "bar", "spinner", "cli", "terminal"]
+categories = ["command-line-interface", "visualization"]
+readme = "README.md"
+
+[dependencies]
+# None - standard library only
+
+[[example]]
+name = "basic_bar"
+path = "examples/basic_bar.rs"
+
+[[example]]
+name = "spinner"
+path = "examples/spinner.rs"
+
+[[example]]
+name = "multi_progress"
+path = "examples/multi_progress.rs"
+
+[[example]]
+name = "custom_style"
+path = "examples/custom_style.rs"
+
+[[example]]
+name = "download_simulation"
+path = "examples/download_simulation.rs"
+
+[[example]]
+name = "nested_bars"
+path = "examples/nested_bars.rs"
+
+[[example]]
+name = "eta_and_rate"
+path = "examples/eta_and_rate.rs"
+
+[[example]]
+name = "themed_bar"
+path = "examples/themed_bar.rs"
+
+[[example]]
+name = "iterator_wrap"
+path = "examples/iterator_wrap.rs"
+
+[[example]]
+name = "custom_template"
+path = "examples/custom_template.rs"
+
+[[example]]
+name = "advanced_customization"
+path = "examples/advanced_customization.rs"
+
+[[example]]
+name = "custom_loader"
+path = "examples/custom_loader.rs"

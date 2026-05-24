@@ -1,0 +1,24 @@
+name: Documentation Issue
+description: Report incorrect, missing, or confusing documentation.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      placeholder: "https://muhammad-fiaz.github.io/loaders/styling"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: Issue
+      description: What should be corrected or clarified?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+      description: Optional replacement text.
