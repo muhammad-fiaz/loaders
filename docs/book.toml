@@ -3,7 +3,6 @@ title = "Loaders"
 authors = ["Muhammad Fiaz"]
 description = "Progress bars, spinners, and loading indicators for Rust CLI applications"
 language = "en"
-multilingual = false
 src = "src"
 
 [output.html]
