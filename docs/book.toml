@@ -6,5 +6,5 @@ language = "en"
 src = "src"
 
 [output.html]
+site-url = "https://muhammad-fiaz.github.io/loaders/"
 git-repository-url = "https://github.com/muhammad-fiaz/loaders"
-site-url = "/loaders/"

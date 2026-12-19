@@ -2,29 +2,28 @@
 
 <img  height="300" alt="loaders thumbnail" src="https://github.com/user-attachments/assets/4ac08707-6144-4037-b339-ef1d97dd5f3c" />
 
-  <a href="https://muhammad-fiaz.github.io/loaders/"><img src="https://img.shields.io/badge/docs-muhammad--fiaz.github.io-blue" alt="Documentation"></a>
-  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-Edition%202024-orange.svg?logo=rust" alt="Rust Edition"></a>
-  <a href="https://github.com/muhammad-fiaz/loaders"><img src="https://img.shields.io/github/stars/muhammad-fiaz/loaders" alt="GitHub stars"></a>
-  <a href="https://github.com/muhammad-fiaz/loaders/issues"><img src="https://img.shields.io/github/issues/muhammad-fiaz/loaders" alt="GitHub issues"></a>
-  <a href="https://github.com/muhammad-fiaz/loaders/pulls"><img src="https://img.shields.io/github/issues-pr/muhammad-fiaz/loaders" alt="GitHub pull requests"></a>
-  <a href="https://github.com/muhammad-fiaz/loaders"><img src="https://img.shields.io/github/last-commit/muhammad-fiaz/loaders" alt="GitHub last commit"></a>
-  <a href="https://github.com/muhammad-fiaz/loaders"><img src="https://img.shields.io/github/license/muhammad-fiaz/loaders" alt="License"></a>
-  <a href="https://github.com/muhammad-fiaz/loaders/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/loaders/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/muhammad-fiaz/loaders/actions/workflows/docs.yml"><img src="https://github.com/muhammad-fiaz/loaders/actions/workflows/docs.yml/badge.svg" alt="Docs Deploy"></a>
-  <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
-  <a href="https://github.com/muhammad-fiaz/loaders/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/loaders?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-  <a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-  <a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-%F0%9F%92%96-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
-  <a href="https://hits.sh/muhammad-fiaz/loaders/"><img src="https://hits.sh/muhammad-fiaz/loaders.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+ <a href="https://muhammad-fiaz.github.io/loaders/"><img src="https://img.shields.io/badge/docs-muhammad--fiaz.github.io-blue" alt="Documentation"></a>
+ <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-Edition%202024-orange.svg?logo=rust" alt="Rust Edition"></a>
+ <a href="https://github.com/muhammad-fiaz/loaders"><img src="https://img.shields.io/github/stars/muhammad-fiaz/loaders" alt="GitHub stars"></a>
+ <a href="https://github.com/muhammad-fiaz/loaders/issues"><img src="https://img.shields.io/github/issues/muhammad-fiaz/loaders" alt="GitHub issues"></a>
+ <a href="https://github.com/muhammad-fiaz/loaders/pulls"><img src="https://img.shields.io/github/issues-pr/muhammad-fiaz/loaders" alt="GitHub pull requests"></a>
+ <a href="https://github.com/muhammad-fiaz/loaders"><img src="https://img.shields.io/github/last-commit/muhammad-fiaz/loaders" alt="GitHub last commit"></a>
+ <a href="https://github.com/muhammad-fiaz/loaders"><img src="https://img.shields.io/github/license/muhammad-fiaz/loaders" alt="License"></a>
+ <a href="https://github.com/muhammad-fiaz/loaders/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/loaders/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+ <a href="https://github.com/muhammad-fiaz/loaders/actions/workflows/docs.yml"><img src="https://github.com/muhammad-fiaz/loaders/actions/workflows/docs.yml/badge.svg" alt="Docs Deploy"></a>
+ <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
+ <a href="https://github.com/muhammad-fiaz/loaders/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/loaders?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
+ <a href="https://hits.sh/muhammad-fiaz/loaders/"><img src="https://hits.sh/muhammad-fiaz/loaders.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
 
-  <p><em>A customisable progressbar and loading library for Rust.</em></p>
+ <p><em>A customisable progressbar and loading library for Rust.</em></p>
 
-  <b>
-    <a href="https://muhammad-fiaz.github.io/loaders/">Documentation</a> |
-    <a href="https://muhammad-fiaz.github.io/loaders/api-reference">API Reference</a> |
-    <a href="https://muhammad-fiaz.github.io/loaders/getting-started">Quick Start</a> |
-    <a href="#contributing">Contributing</a>
-  </b>
+ <b>
+ <a href="https://muhammad-fiaz.github.io/loaders/">Documentation</a> |
+ <a href="https://muhammad-fiaz.github.io/loaders/api-reference">API Reference</a> |
+ <a href="https://muhammad-fiaz.github.io/loaders/getting-started">Quick Start</a> |
+ <a href="#contributing">Contributing</a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
+ </b>
 </div>
 
 `loaders` is a production-minded, dependency-free terminal progress library for Rust. It
@@ -32,7 +31,7 @@ provides progress bars, spinners, multi-progress rendering, iterator adapters, t
 capability detection, themes, templates, ANSI styling, and test-friendly draw targets using
 only the Rust standard library.
 
-**If you love `loaders`, make sure to give it a star ⭐.**
+**If you love `loaders`, make sure to give it a star.**
 
 ---
 
@@ -42,17 +41,17 @@ only the Rust standard library.
 - [Prerequisites](#prerequisites)
 - [Supported Platforms](#supported-platforms)
 - [Installation](#installation)
-  - [Method 1: Cargo Add (Recommended)](#method-1-cargo-add-recommended)
-  - [Method 2: Manual Cargo.toml Configuration](#method-2-manual-cargotoml-configuration)
+ - [Method 1: Cargo Add (Recommended)](#method-1-cargo-add-recommended)
+ - [Method 2: Manual Cargo.toml Configuration](#method-2-manual-cargotoml-configuration)
 - [Quick Start](#quick-start)
 - [Usage Examples](#usage-examples)
-  - [Basic Progress Bar](#basic-progress-bar)
-  - [Spinner Quick Start](#spinner-quick-start)
-  - [Iterator Integration](#iterator-integration)
-  - [MultiProgress with Threads](#multiprogress-with-threads)
-  - [Custom Styling](#custom-styling)
-  - [Download-Style Byte Progress](#download-style-byte-progress)
-  - [Custom Template Keys](#custom-template-keys)
+ - [Basic Progress Bar](#basic-progress-bar)
+ - [Spinner Quick Start](#spinner-quick-start)
+ - [Iterator Integration](#iterator-integration)
+ - [MultiProgress with Threads](#multiprogress-with-threads)
+ - [Custom Styling](#custom-styling)
+ - [Download-Style Byte Progress](#download-style-byte-progress)
+ - [Custom Template Keys](#custom-template-keys)
 - [Template Variable Reference](#template-variable-reference)
 - [Theme Gallery](#theme-gallery)
 - [Spinner Presets](#spinner-presets)
@@ -153,14 +152,14 @@ use std::thread;
 use std::time::Duration;
 
 fn main() {
-    let pb = ProgressBar::new(100);
+ let pb = ProgressBar::new(100);
 
-    for _ in 0..100 {
-        pb.inc(1);
-        thread::sleep(Duration::from_millis(10));
-    }
+ for _ in 0..100 {
+ pb.inc(1);
+ thread::sleep(Duration::from_millis(10));
+ }
 
-    pb.finish_with_message("done");
+ pb.finish_with_message("done");
 }
 ```
 
@@ -187,7 +186,7 @@ use loaders::{Spinner, spinner::frames::DOTS};
 
 let spinner = Spinner::with_message(&DOTS, "connecting");
 spinner.tick();
-spinner.stop_with_symbol("✔", "connected");
+spinner.stop_with_symbol("", "connected");
 ```
 
 ### Iterator Integration
@@ -206,27 +205,27 @@ use loaders::{MultiProgress, ProgressBar};
 use std::thread;
 
 fn main() {
-    let multi = MultiProgress::new();
-    let first = multi.add(ProgressBar::new(50));
-    let second = multi.add(ProgressBar::new(75));
+ let multi = MultiProgress::new();
+ let first = multi.add(ProgressBar::new(50));
+ let second = multi.add(ProgressBar::new(75));
 
-    let a = thread::spawn(move || {
-        for _ in 0..50 {
-            first.inc(1);
-        }
-        first.finish_with_message("first done");
-    });
+ let a = thread::spawn(move || {
+ for _ in 0..50 {
+ first.inc(1);
+ }
+ first.finish_with_message("first done");
+ });
 
-    let b = thread::spawn(move || {
-        for _ in 0..75 {
-            second.inc(1);
-        }
-        second.finish_with_message("second done");
-    });
+ let b = thread::spawn(move || {
+ for _ in 0..75 {
+ second.inc(1);
+ }
+ second.finish_with_message("second done");
+ });
 
-    multi.join();
-    let _ = a.join();
-    let _ = b.join();
+ multi.join();
+ let _ = a.join();
+ let _ = b.join();
 }
 ```
 
@@ -236,18 +235,18 @@ fn main() {
 use loaders::{Color, ColorSpec, ProgressBar, ProgressChars, ProgressStyle};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let style = ProgressStyle::with_template(
-        "{prefix} [{bar:40.#/-}] {pos}/{len} ({percent:.1}%) {msg}",
-    )?
-    .progress_chars_set(ProgressChars::equals())
-    .color(ColorSpec::new().set_fg(Color::Cyan).set_bold(true));
+ let style = ProgressStyle::with_template(
+ "{prefix} [{bar:40.#/-}] {pos}/{len} ({percent:.1}%) {msg}",
+ )?
+ .progress_chars_set(ProgressChars::equals())
+ .color(ColorSpec::new().set_fg(Color::Cyan).set_bold(true));
 
-    let pb = ProgressBar::new(100);
-    pb.set_style(style);
-    pb.set_prefix("custom");
-    pb.inc(40);
-    pb.finish_with_message("done");
-    Ok(())
+ let pb = ProgressBar::new(100);
+ pb.set_style(style);
+ pb.set_prefix("custom");
+ pb.inc(40);
+ pb.finish_with_message("done");
+ Ok(())
 }
 ```
 
@@ -257,16 +256,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 use loaders::{ProgressBar, ProgressStyle};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let style = ProgressStyle::with_template(
-        "{prefix} [{bar:20}] {percent:.1}% | {human_remaining} left | {status}",
-    )?;
+ let style = ProgressStyle::with_template(
+ "{prefix} [{bar:20}] {percent:.1}% | {human_remaining} left | {status}",
+ )?;
 
-    let pb = ProgressBar::with_style(100, style);
-    pb.set_prefix("task");
-    pb.inc(40);
-    assert_eq!(pb.remaining(), Some(60));
-    pb.finish_with_symbol("ok", "complete");
-    Ok(())
+ let pb = ProgressBar::with_style(100, style);
+ pb.set_prefix("task");
+ pb.inc(40);
+ assert_eq!(pb.remaining(), Some(60));
+ pb.finish_with_symbol("ok", "complete");
+ Ok(())
 }
 ```
 
@@ -276,19 +275,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 use loaders::{ProgressBar, ProgressStyle};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let style = ProgressStyle::with_template(
-        "{prefix} [{bar:30}] {bytes}/{total_bytes} {bytes_per_sec} ETA {eta}",
-    )?;
+ let style = ProgressStyle::with_template(
+ "{prefix} [{bar:30}] {bytes}/{total_bytes} {bytes_per_sec} ETA {eta}",
+ )?;
 
-    let pb = ProgressBar::builder()
-        .length(50 * 1024 * 1024)
-        .style(style)
-        .prefix("download")
-        .build();
+ let pb = ProgressBar::builder()
+ .length(50 * 1024 * 1024)
+ .style(style)
+ .prefix("download")
+ .build();
 
-    pb.inc(1024 * 1024);
-    pb.finish_with_message("saved");
-    Ok(())
+ pb.inc(1024 * 1024);
+ pb.finish_with_message("saved");
+ Ok(())
 }
 ```
 
@@ -298,13 +297,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 use loaders::{ProgressBar, ProgressStyle};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let style = ProgressStyle::with_template("{phase} [{bar:20}] {msg}")?
-        .with_key("phase", |state| format!("phase {}", state.pos / 10 + 1));
+ let style = ProgressStyle::with_template("{phase} [{bar:20}] {msg}")?
+ .with_key("phase", |state| format!("phase {}", state.pos / 10 + 1));
 
-    let pb = ProgressBar::builder().length(30).style(style).build();
-    pb.inc(10);
-    pb.finish_with_message("done");
-    Ok(())
+ let pb = ProgressBar::builder().length(30).style(style).build();
+ pb.inc(10);
+ pb.finish_with_message("done");
+ Ok(())
 }
 ```
 
@@ -378,17 +377,17 @@ arrows    [>>>>>>>>>>>>>>>>>>------------]
 | `dots3` | `⠋ ⠙ ⠚` |
 | `line` | `- \ |` |
 | `pipe` | `┤ ┘ ┴` |
-| `star` | `✶ ✸ ✹` |
+| `star` | ` ` |
 | `bounce` | `⠁ ⠂ ⠄` |
-| `arrows` | `← ↖ ↑` |
-| `clock` | `🕛 🕐 🕑` |
-| `earth` | `🌍 🌎 🌏` |
-| `moon` | `🌑 🌒 🌓` |
-| `runner` | `🚶 🏃 🚶` |
+| `arrows` | `← ↑` |
+| `clock` | ` ` |
+| `earth` | ` ` |
+| `moon` | ` ` |
+| `runner` | ` ` |
 | `pong` | `▐⠂ ▐ ⠂ ▐  ⠂` |
 | `shark` | `▐|\_ ▐_|\_ ▐__|\_` |
-| `weather` | `☀️ ⛅ 🌤` |
-| `christmas` | `🌲 🎄 🌲` |
+| `weather` | ` ` |
+| `christmas` | ` ` |
 | `toggle` | `■ □ ■` |
 | `square_corners` | `◰ ◳ ◲` |
 | `binary` | `0 1 10` |
@@ -398,7 +397,7 @@ arrows    [>>>>>>>>>>>>>>>>>>------------]
 | `circle` | `○ ◔ ◐` |
 | `box_bounce` | moving block |
 | `pulse` | `. .. ...` |
-| `heart` | `♡ ♥ ♡` |
+| `heart` | ` ` |
 | `progress_blocks` | `▁ ▂ ▃` |
 
 ---
@@ -409,14 +408,14 @@ arrows    [>>>>>>>>>>>>>>>>>>------------]
 use loaders::{DrawTarget, ProgressBar, Theme};
 
 let pb = ProgressBar::builder()
-    .length(1_000)
-    .style(Theme::Block.style())
-    .target(DrawTarget::stderr())
-    .draw_delta(10)
-    .draw_rate(20)
-    .prefix("build")
-    .message("compiling")
-    .build();
+ .length(1_000)
+ .style(Theme::Block.style())
+ .target(DrawTarget::stderr())
+ .draw_delta(10)
+ .draw_rate(20)
+ .prefix("build")
+ .message("compiling")
+ .build();
 ```
 
 ---
@@ -483,3 +482,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 - **Repository**: https://github.com/muhammad-fiaz/loaders
 - **Issues**: https://github.com/muhammad-fiaz/loaders/issues
 - **Pull Requests**: https://github.com/muhammad-fiaz/loaders/pulls
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
